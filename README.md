@@ -1,7 +1,7 @@
 <h1 align="center">kratos-allowlist</h1>
 
 <p align="center">
-  <strong>An Ory Kratos webhook that lets people register only with email addresses on your company's domains, and turns everyone else away with a message on the form.</strong>
+  <strong>An Ory Kratos webhook for restricting registration to email addresses on your company's domains, with a message on the form for an address it refuses.</strong>
 </p>
 
 <p align="center">
@@ -20,19 +20,19 @@ If you run [Ory Kratos](https://www.ory.sh/kratos/) for an internal tool, anyone
 registration page can create an account. Kratos has no setting for an email-domain allowlist. It
 does have [web hooks](https://www.ory.sh/docs/kratos/hooks/configure-hooks): Kratos sends the new
 user's email address to a URL and refuses the registration if the answer is an error.
-kratos-allowlist is that URL. Give it your domains and it refuses everyone else.
+kratos-allowlist is a service for that URL: you give it your domains, and it compares the domain of
+each address with that list.
 
 Kratos can also do this without a service: a `pattern` regular expression next to
 `"format": "email"` in the identity schema applies to every registration method
 ([Ory docs](https://www.ory.sh/docs/kratos/manage-identities/customize-identity-schema)). If a
-regex is enough for you, use that. This webhook keeps the list in one environment variable and
-also turns away disposable, free-mail and role addresses.
+regex is enough for you, use that. This webhook keeps the list in one environment variable.
 
-Here it is with `ALLOWED__DOMAINS=anthropic.com`, a domain that has mail servers (real responses,
-the headers left out):
+Here it is with one allowed domain. The responses are from a real run, with the headers left out;
+the allowed domain, which has to be one with mail servers, is shown as `your-company.com`:
 
 ```sh
-curl -X POST localhost:8080/v1/validate -d '{"email":"alice@anthropic.com"}'
+curl -X POST localhost:8080/v1/validate -d '{"email":"alice@your-company.com"}'
 ```
 
 ```text
@@ -121,13 +121,13 @@ The identity-schema `pattern` above does not have this gap.
   and `alice+tag@company.com` pass. A subdomain does not: `bob@mail.company.com` is refused unless
   `mail.company.com` is on the list.
 - A body that is not JSON gets `400` with `{"error":"invalid request body"}`.
-- With `ALLOWED__DOMAINS` unset, every address is refused. The startup log says the opposite
-  ("accepting all domains"), but the service does not.
-- Before the domain check it looks at the address itself, and answers with an error message
-  instead of the success reply when the address has bad syntax, a disposable domain, a role name
-  such as `info@` or `admin@`, a free provider such as `gmail.com`, or a domain without MX
-  records. So a free-mail or role-account domain cannot be allowed, and the host needs outbound
-  DNS to look up MX records.
+- Set `ALLOWED__DOMAINS`. With it unset, no domain is on the list, although the startup log says
+  "accepting all domains".
+- Before the domain check it inspects the address itself: its syntax, whether its domain has MX
+  records, and whether it is a disposable, role (`info@`, `admin@`) or free-mail (`gmail.com`)
+  address. Only an address that passes all of that and is on an allowed domain gets the success
+  reply shown above, so a free-mail domain cannot usefully be put on the list, and the host needs
+  outbound DNS.
 - `GET /healthz` returns `200` with a small JSON body and `GET /metrics` serves Prometheus
   metrics, on the same port as `/v1/validate`. Keep both off the public route.
 
