@@ -1,5 +1,37 @@
 # Changelog
 
+## [1.0.1](https://github.com/meysam81/kratos-allowlist/compare/v1.0.0...v1.0.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **ci:** let lychee accept 2xx again ([#25](https://github.com/meysam81/kratos-allowlist/issues/25)) ([61a1e19](https://github.com/meysam81/kratos-allowlist/commit/61a1e190b10d67940770a26dc215eb3bfe8f9392))
+* **deps-security:** update module github.com/go-chi/chi/v5 to v5.4.0 [security] ([#20](https://github.com/meysam81/kratos-allowlist/issues/20)) ([dae3d0a](https://github.com/meysam81/kratos-allowlist/commit/dae3d0a5d3646ef184d184c9bebf8b4a9f404812))
+* **deps-security:** update module github.com/go-viper/mapstructure/v2 to v2.4.0 [security] ([#21](https://github.com/meysam81/kratos-allowlist/issues/21)) ([4c587cf](https://github.com/meysam81/kratos-allowlist/commit/4c587cf28f91486667a5af1a180b1d4c762f3f62))
+
+
+### Build & Dependencies
+
+* **deps:** update actions/cache action to v6 ([#16](https://github.com/meysam81/kratos-allowlist/issues/16)) ([a3769ee](https://github.com/meysam81/kratos-allowlist/commit/a3769ee71f3457a6fe8eaa194e061abd585d80a4))
+* **deps:** update actions/checkout action to v7 ([#15](https://github.com/meysam81/kratos-allowlist/issues/15)) ([1e25136](https://github.com/meysam81/kratos-allowlist/commit/1e25136c8d031c5a3b351e6b8d1e4e1c3fb0dc8c))
+* **deps:** update actions/setup-go action to v7 ([#17](https://github.com/meysam81/kratos-allowlist/issues/17)) ([9616f45](https://github.com/meysam81/kratos-allowlist/commit/9616f4592832b349b1776ee07f7a7df2eb7844d2))
+* **deps:** update dependency golangci/golangci-lint to v2.15 ([#12](https://github.com/meysam81/kratos-allowlist/issues/12)) ([74e6b8d](https://github.com/meysam81/kratos-allowlist/commit/74e6b8d026e882cc5a1d92d895551b9e72bc07b2))
+* **deps:** update go module directive ([5b48b18](https://github.com/meysam81/kratos-allowlist/commit/5b48b184919fa69d06367d44ee5a55ab6425cefe))
+* **deps:** update golang docker tag to v1.25 ([#7](https://github.com/meysam81/kratos-allowlist/issues/7)) ([0b14d90](https://github.com/meysam81/kratos-allowlist/commit/0b14d905bb0d7a7750bc6ab0634f05ab08549b75))
+* **deps:** update golangci/golangci-lint-action action to v9 ([#9](https://github.com/meysam81/kratos-allowlist/issues/9)) ([979f255](https://github.com/meysam81/kratos-allowlist/commit/979f2554c75b93570ae2c6071e325812c4b2d2b8))
+* **deps:** update module github.com/goccy/go-json to v0.12.0 ([#13](https://github.com/meysam81/kratos-allowlist/issues/13)) ([acc3638](https://github.com/meysam81/kratos-allowlist/commit/acc36384a79bd342bc4ca371d7ff907f13ac3e3a))
+* **release:** publish a brew cask and a nix package ([#28](https://github.com/meysam81/kratos-allowlist/issues/28)) ([ce323b0](https://github.com/meysam81/kratos-allowlist/commit/ce323b0d93b4f04ad2960b149c71784ee3d93639))
+
+
+### CI
+
+* pin actions to commit SHAs, renovate on the shared preset, release-please manifest config ([#18](https://github.com/meysam81/kratos-allowlist/issues/18)) ([80c310e](https://github.com/meysam81/kratos-allowlist/commit/80c310e03cb28650ab5aee30d0c496ac8577cfac))
+
+
+### Documentation
+
+* rewrite the README from the code and add SECURITY.md ([#26](https://github.com/meysam81/kratos-allowlist/issues/26)) ([6df5cbd](https://github.com/meysam81/kratos-allowlist/commit/6df5cbdd242889096fb7a123e206b43245336172))
+
 ## 1.0.0 (2025-08-06)
 
 
