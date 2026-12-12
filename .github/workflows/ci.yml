@@ -135,10 +135,16 @@ jobs:
           image-extra-tags: |
             ghcr.io/${{ github.repository }}:${{ needs.release-please.outputs.tag_name }}
           kubescape: true
+      # nix-hash, for the nix package goreleaser pushes to meysam81/nur.
+      - name: Install nix
+        uses: cachix/install-nix-action@448cde739abec1eaf0646249e3d25bb8d9bc7702 # v31.11.2
+      # Without the HOMEBREW_TAP_GITHUB_TOKEN secret the release still ships;
+      # only the brew cask and the nix package are skipped.
       - env:
           GITHUB_TOKEN: ${{ github.token }}
+          HOMEBREW_TAP_GITHUB_TOKEN: ${{ secrets.HOMEBREW_TAP_GITHUB_TOKEN }}
         name: Run goreleaser
-        run: goreleaser release --release-notes CHANGELOG.md --clean
+        run: goreleaser release --release-notes CHANGELOG.md --clean ${{ secrets.HOMEBREW_TAP_GITHUB_TOKEN == '' && '--skip=homebrew,nix' || '' }}
 
   lychee:
     runs-on: ubuntu-latest
