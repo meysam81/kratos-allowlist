@@ -127,3 +127,39 @@ milestones:
 
 announce:
   skip: "{{gt .Patch 0}}"
+
+# Homebrew cask in meysam81/homebrew-tap:
+# `brew install --cask meysam81/tap/kratos-allowlist`.
+homebrew_casks:
+  - name: kratos-allowlist
+    repository:
+      owner: meysam81
+      name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
+    homepage: https://github.com/meysam81/kratos-allowlist
+    description: Restrict Ory Kratos registration to specific email domains with a Kratos webhook.
+    license: Apache-2.0
+    commit_msg_template: Brew formula update for {{ .ProjectName }} version {{ .Tag }}
+    # Homebrew quarantines unsigned binaries on macOS; without this the first
+    # run is blocked by Gatekeeper.
+    hooks:
+      post:
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/kratos-allowlist"]
+          end
+
+# Binary package for Nix, same model as the brew tap: goreleaser renders
+# pkgs/kratos-allowlist/default.nix (fetchurl of the release archives) into
+# meysam81/nur: `nix run github:meysam81/nur#kratos-allowlist`. Needs nix-hash on PATH
+# (install-nix-action in the release workflow).
+nix:
+  - name: kratos-allowlist
+    repository:
+      owner: meysam81
+      name: nur
+      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
+    homepage: https://github.com/meysam81/kratos-allowlist
+    description: Restrict Ory Kratos registration to specific email domains with a Kratos webhook.
+    license: asl20
+    commit_msg_template: Nix package update for {{ .ProjectName }} version {{ .Tag }}
